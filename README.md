@@ -10,11 +10,50 @@ one phone number and builds an HTML report.
 - Google dorks: manual searches for public mentions
 
 ## Setup
-    sudo apt install -y python3-venv pipx git curl
+
+Easiest way:
+
+    git clone https://github.com/odnath/tracekit.git
+    cd tracekit
+    chmod +x *.sh
+    ./install.sh
+
+Manual setup:
+
+    # 1. System packages
+    sudo apt update
+    sudo apt install -y python3-venv pipx git curl whois dnsutils \
+      libimage-exiftool-perl theharvester whatweb wafw00f sslscan \
+      dnsrecon mat2 binwalk poppler-utils
+    pipx ensurepath
+
+    # 2. Phone number library
     python3 -m venv venv && venv/bin/pip install phonenumbers
+
+    # 3. Python tools (each installed once)
     pipx install ignorant
+    pipx install holehe
     pipx install maigret
-    # install PhoneInfoga from its GitHub releases page
+    pipx install sherlock-project
+    pipx install socialscan
+    pipx install user-scanner
+    pipx install ghunt
+    pipx install h8mail
+    pipx install social-analyzer
+    pipx install instaloader
+
+    # 4. PhoneInfoga
+    mkdir -p tools && cd tools
+    bash <(curl -sSL https://raw.githubusercontent.com/sundowndev/phoneinfoga/master/support/scripts/install)
+    sudo install ./phoneinfoga /usr/local/bin/phoneinfoga
+    cd ..
+
+    # 5. Blackbird
+    git clone https://github.com/p1ngul1n0/blackbird.git tools/blackbird
+    cd tools/blackbird && python3 -m venv venv && venv/bin/pip install -r requirements.txt
+    cd ../..
+
+Open a new terminal, then run `./tracekit.sh`.
 
 ## Usage
     ./run.sh +<countrycode><number>
